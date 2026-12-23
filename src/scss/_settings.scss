@@ -52,6 +52,10 @@ body {
   }
 }
 
+.dialog-open {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
