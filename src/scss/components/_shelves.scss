@@ -1,0 +1,60 @@
+// полки с экспонатами
+.shelf-block {
+  margin: 0 2.8%;
+
+  + .shelf-block {
+    margin-top: calc(22 * var(--unit));
+  }
+}
+
+.shelf-head {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--unit));
+  margin-inline: calc(7 * var(--unit));
+  color: var(--gold);
+  font: 600 clamp(7px, .97vw, 11px) / 1.4 var(--type);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+
+  h2 {
+    font: inherit;
+  }
+
+  &::before {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--rule);
+    order: 1;
+  }
+
+  span {
+    order: 2;
+    margin-left: calc(23 * var(--unit));
+  }
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  padding-inline: 6.75%;
+  margin-top: calc(12 * var(--unit));
+  padding-bottom: calc(5 * var(--unit));
+  border-bottom: 2px solid var(--rule); // временная линия вместо дерева
+}
+
+@media (max-width: 540px) {
+  .shelf-block {
+    margin-inline: 0;
+  }
+
+  .shelf-head {
+    font-size: 9px;
+
+    span {
+      margin-left: 4px;
+    }
+  }
+}
