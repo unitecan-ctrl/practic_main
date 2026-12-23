@@ -24,8 +24,30 @@ dd {
 }
 
 body {
+  position: relative;
   min-height: 100vh;
+  isolation: isolate;
   color: var(--cream);
   font-family: system-ui, sans-serif;
   background: radial-gradient(ellipse at 4% 13%, #253c31 0, #15251e 33%, #0e1814 65%, #0c1713 100%);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: auto 0 0;
+    height: min(72%, 790px);
+    background: url('../img/svg/forest.svg') center bottom / 100% 100% no-repeat;
+  }
+
+  &::after {
+    inset: 0;
+    opacity: .24;
+    background: url('../img/svg/dust.svg') center top / 430px 340px repeat;
+  }
 }
