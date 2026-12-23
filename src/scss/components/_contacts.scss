@@ -142,14 +142,11 @@
 }
 
 .contacts-footer {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: calc(12 * var(--unit));
   padding-top: calc(2 * var(--unit));
 }
 
 .contacts-submit {
+  width: 100%;
   padding: calc(10 * var(--unit)) calc(17 * var(--unit));
   border: 1px solid #b2945e;
   border-radius: 2px;
@@ -174,16 +171,6 @@
   }
 }
 
-.contacts-notice {
-  color: var(--muted);
-  font-family: 'Georgia', serif;
-  font-size: clamp(10px, .85vw, 12px);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.45;
-  opacity: .78;
-}
-
 @media (max-width: 540px) {
   .contacts {
     margin-inline: 0;
@@ -199,9 +186,5 @@
 
   .contacts-form {
     padding: calc(15 * var(--unit)) calc(16 * var(--unit));
-  }
-
-  .contacts-notice {
-    flex-basis: 100%;
   }
 }
