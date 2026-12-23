@@ -10,6 +10,7 @@ const fields = {
   metaLabel: document.getElementById('dMetaLabel'),
   metaValue: document.getElementById('dMetaValue')
 };
+let opener;
 
 document.querySelectorAll('.item').forEach((button) => {
   button.addEventListener('click', () => {
@@ -17,6 +18,7 @@ document.querySelectorAll('.item').forEach((button) => {
     const entry = CASES[id];
     if (!entry || dossier.open) return;
 
+    opener = button;
     const data = { ...entry, num: `ДЕЛО № ${id.padStart(2, '0')}` };
     for (const [key, element] of Object.entries(fields)) {
       element.textContent = data[key];
@@ -27,4 +29,17 @@ document.querySelectorAll('.item').forEach((button) => {
     dossier.scrollTop = 0;
     document.documentElement.classList.add('dialog-open');
   });
+});
+
+let backdropPress = false;
+dossier.addEventListener('pointerdown', (event) => {
+  backdropPress = event.target === dossier;
+});
+dossier.addEventListener('click', (event) => {
+  if (backdropPress && event.target === dossier) dossier.close();
+  backdropPress = false;
+});
+dossier.addEventListener('close', () => {
+  document.documentElement.classList.remove('dialog-open');
+  opener?.focus({ preventScroll: true });
 });
