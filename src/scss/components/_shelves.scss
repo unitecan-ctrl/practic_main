@@ -45,6 +45,48 @@
   border-bottom: 2px solid var(--rule); // временная линия вместо дерева
 }
 
+.item {
+  display: grid;
+  grid-template-rows: calc(77 * var(--unit)) auto;
+  justify-items: center;
+  align-items: end;
+  gap: calc(15 * var(--unit));
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3b2615;
+  cursor: pointer;
+
+  img {
+    width: min(100%, calc(92 * var(--unit)));
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 3px 2px #04100cb3);
+    transition: transform .18s ease, filter .18s ease;
+  }
+}
+
+.tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px;
+  width: min(95%, calc(87 * var(--unit)));
+  min-height: calc(18 * var(--unit));
+  padding: 3px calc(7 * var(--unit));
+  border: 1px solid #b2945e;
+  border-radius: 2px;
+  background: linear-gradient(#f6eac3, #e4c992);
+  box-shadow: 0 2px 4px #2f1b11a6, inset 0 1px #fff9d2;
+  font: 700 clamp(6px, .87vw, 10px) / 1.2 var(--type);
+  letter-spacing: .015em;
+  text-align: left;
+  text-transform: uppercase;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
 @media (max-width: 540px) {
   .shelf-block {
     margin-inline: 0;
