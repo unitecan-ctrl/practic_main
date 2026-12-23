@@ -51,3 +51,12 @@ body {
     background: url('../img/svg/dust.svg') center top / 430px 340px repeat;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
