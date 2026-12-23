@@ -111,6 +111,11 @@
   text-align: left;
   text-transform: uppercase;
   transition: background-color .18s ease, box-shadow .18s ease;
+
+  span {
+    font-size: 1.45em;
+    line-height: .9;
+  }
 }
 
 @media (max-width: 540px) {
