@@ -1,0 +1,207 @@
+// обратная связь внизу страницы
+.contacts {
+  margin: calc(42 * var(--unit)) 2.8% 0;
+}
+
+.contacts-head {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--unit));
+  margin-inline: calc(7 * var(--unit));
+  color: var(--gold);
+  font: 600 clamp(7px, .97vw, 11px) / 1.4 var(--type);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+
+  h2 {
+    font: inherit;
+  }
+
+  &::before {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--rule);
+    order: 1;
+  }
+
+  span {
+    order: 2;
+    margin-left: calc(23 * var(--unit));
+  }
+}
+
+.contacts-intro {
+  max-width: 56ch;
+  margin: calc(10 * var(--unit)) auto 0;
+  padding-inline: calc(12 * var(--unit));
+  color: var(--muted);
+  font-family: 'Georgia', serif;
+  font-size: clamp(11px, 1.05vw, 14px);
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.contacts-form {
+  display: grid;
+  gap: calc(15 * var(--unit));
+  width: min(100%, 620px);
+  margin: calc(16 * var(--unit)) auto 0;
+  padding: calc(20 * var(--unit)) calc(22 * var(--unit)) calc(18 * var(--unit));
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: linear-gradient(#122019, #0e1814);
+  box-shadow: inset 0 1px #ffffff0d, 0 16px 34px #03090640;
+}
+
+.contacts-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--unit));
+  min-width: 0;
+}
+
+.contacts-label {
+  color: var(--gold);
+  font: 600 clamp(7px, .92vw, 11px) / 1.4 var(--type);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.contacts-input {
+  width: 100%;
+  padding: calc(9 * var(--unit)) calc(11 * var(--unit));
+  border: 1px solid #5b5239;
+  border-radius: 3px;
+  color: var(--cream);
+  background: #0b1510b3;
+  box-shadow: inset 0 2px 5px #0000004d;
+  font-family: 'Georgia', serif;
+  font-size: clamp(12px, 1.05vw, 14px);
+  font-weight: 400;
+  line-height: 1.45;
+
+  &::placeholder {
+    color: #b7aa86a6;
+    font-style: italic;
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e7bf6c;
+    outline-offset: 2px;
+    border-color: #b2945e;
+  }
+}
+
+.contacts-note {
+  display: block;
+  padding: calc(12 * var(--unit)) calc(14 * var(--unit)) calc(11 * var(--unit));
+  border: 1px solid #b2945e;
+  border-radius: 3px;
+  color: #3b2615;
+  background: linear-gradient(#f6eac3, #e4c992);
+  box-shadow: 0 3px 10px #00000059, inset 0 1px #fff9d2;
+}
+
+.contacts-note-num {
+  display: block;
+  margin-bottom: calc(5 * var(--unit));
+  color: #7c5b2e;
+  font: 700 clamp(8px, .9vw, 11px) / 1 var(--type);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.contacts-message {
+  display: block;
+  width: 100%;
+  min-height: calc(86 * var(--unit));
+  padding: 0;
+  border: 0;
+  color: #3b2615;
+  background: transparent;
+  font-family: 'Georgia', serif;
+  font-size: clamp(12px, 1.02vw, 15px);
+  font-weight: 400;
+  line-height: 1.55;
+  resize: vertical;
+
+  &::placeholder {
+    color: #7c5b2eb3;
+    font-style: italic;
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #7c5b2e;
+    outline-offset: calc(3 * var(--unit));
+    border-radius: 2px;
+  }
+}
+
+.contacts-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(12 * var(--unit));
+  padding-top: calc(2 * var(--unit));
+}
+
+.contacts-submit {
+  padding: calc(10 * var(--unit)) calc(17 * var(--unit));
+  border: 1px solid #b2945e;
+  border-radius: 2px;
+  color: #3b2615;
+  background: linear-gradient(#f6eac3, #e4c992);
+  box-shadow: 0 2px 5px #00000059, inset 0 1px #fff9d2;
+  font: 700 clamp(7px, .88vw, 10px) / 1.2 var(--type);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter .18s ease, box-shadow .18s ease;
+
+  &:hover,
+  &:focus-visible {
+    filter: brightness(1.08);
+    box-shadow: 0 0 0 1px #f9d883, 0 0 12px #ffe29566;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e7bf6c;
+    outline-offset: 3px;
+  }
+}
+
+.contacts-notice {
+  color: var(--muted);
+  font-family: 'Georgia', serif;
+  font-size: clamp(10px, .85vw, 12px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.45;
+  opacity: .78;
+}
+
+@media (max-width: 540px) {
+  .contacts {
+    margin-inline: 0;
+  }
+
+  .contacts-head {
+    font-size: 9px;
+
+    span {
+      margin-left: 4px;
+    }
+  }
+
+  .contacts-form {
+    padding: calc(15 * var(--unit)) calc(16 * var(--unit));
+  }
+
+  .contacts-notice {
+    flex-basis: 100%;
+  }
+}
